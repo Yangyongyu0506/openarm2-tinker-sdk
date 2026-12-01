@@ -39,9 +39,10 @@ class Arm:
             self._transitioning = False
 
     def stop(self):
+        self.last_rejection = None
         self._transitioning = True
         try:
-            return self.robot._backend.stop(self.side)
+            return self.robot._backend.stop(self.side) is not False and not self.safety_stop_reason
         finally:
             self._transitioning = False
 
@@ -75,7 +76,7 @@ class Arm:
         if not ok:
             self.last_rejection = reason
             return False
-        start = np.asarray(snapshot["arms"][self.side]["qpos"])
+        start = self.robot.model.measured_arm(self.side, snapshot["arms"][self.side]["qpos"])
         steps = max(1, int(np.ceil(hz * duration)))
         deadline = time.monotonic()
         for i in range(1, steps + 1):
@@ -99,7 +100,7 @@ class Arm:
         return False
 
     def set_gripper(self, angle, *, duration=1.0, hz=50.0):
-        target = self.fetch_position()
+        target = self.robot.model.measured_arm(self.side, self.fetch_position())
         target[-1] = float(angle)
         return self.smooth_move(target, hz=hz, duration=duration)
 
@@ -113,19 +114,20 @@ class Arm:
     def fk(self, positions=None, *, reference="arm", lift_height=None):
         if positions is None:
             positions = self.fetch_position()[:7]
-        return self.robot.model.fk(self.side, positions, reference=reference, lift_height=lift_height)
+        return self.robot.model.fk(self.side, positions, reference=reference,
+            lift_height=None if lift_height is None else self.robot.model.measured_lift(lift_height))
 
     def ik(self, pose, seed=None, *, reference="arm", lift_height=None, **kwargs):
         snapshot = self.robot.state()
-        current = snapshot["arms"][self.side]["qpos"]
+        current = self.robot.model.measured_arm(self.side, snapshot["arms"][self.side]["qpos"])
         opposite = "right" if self.side == "left" else "left"
         if reference == "base" and lift_height is None:
             raise ValueError("reference='base' requires explicit lift_height")
         # Arm-relative poses still require the actual lift for whole-robot collision checks.
-        actual_lift = self.robot._lift_height(snapshot) if lift_height is None else lift_height
+        actual_lift = self.robot._lift_height(snapshot) if lift_height is None else self.robot.model.measured_lift(lift_height)
         return self.robot.model.ik(
             self.side, pose, current[:7] if seed is None else seed, reference=reference,
-            lift_height=actual_lift, other_positions=snapshot["arms"][opposite]["qpos"],
+            lift_height=actual_lift, other_positions=self.robot.model.measured_arm(opposite, snapshot["arms"][opposite]["qpos"]),
             gripper=current[-1], **kwargs
         )
 
@@ -157,10 +159,11 @@ class Lift:
         if not np.isfinite(height) or not 0.0 <= height <= 0.350:
             raise ValueError("height must be within [0, 0.350] metres")
         snapshot = self.robot.state()
-        current = snapshot["lift"]["position"]
+        current = self.robot.model.measured_lift(snapshot["lift"]["position"])
         for h in np.linspace(current, height, max(2, int(abs(height-current)/0.005)+2)):
             ok, reason = self.robot.model.check_configuration(
-                snapshot["arms"]["left"]["qpos"], snapshot["arms"]["right"]["qpos"], h
+                self.robot.model.measured_arm("left", snapshot["arms"]["left"]["qpos"]),
+                self.robot.model.measured_arm("right", snapshot["arms"]["right"]["qpos"]), h
             )
             if not ok:
                 raise ValueError(reason)
@@ -216,7 +219,7 @@ class Openarm2:
 
     def _lift_height(self, snapshot):
         if snapshot["lift"] is not None:
-            return float(snapshot["lift"]["position"])
+            return self.model.measured_lift(snapshot["lift"]["position"])
         if self._real_lift_height is None:
             raise ValueError(
                 "Set lift_height (or OPENARM2_LIFT_HEIGHT) for the real OpenAMR "
@@ -242,9 +245,10 @@ class Openarm2:
 
     def stop(self):
         try:
-            return self.left.stop()
+            left_ok = self.left.stop()
         finally:
-            self.right.stop()
+            right_ok = self.right.stop()
+        return left_ok and right_ok
 
     def close(self):
         self._backend.close()

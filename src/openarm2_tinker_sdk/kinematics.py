@@ -80,6 +80,20 @@ class RobotModel:
         return np.column_stack((self.model.lowerPositionLimit[indices],
                                 self.model.upperPositionLimit[indices]))
 
+    def measured_arm(self, side, values):
+        """Project only tiny feedback overshoot; commands retain strict limits."""
+        values = vector(values, 8, side)
+        bounds = self.limits(side)
+        if np.any(values < bounds[:, 0]-1e-3) or np.any(values > bounds[:, 1]+1e-3):
+            raise ValueError(f"{side} measured joint exceeds feedback tolerance (0.001 rad)")
+        return np.clip(values, bounds[:, 0], bounds[:, 1])
+
+    @staticmethod
+    def measured_lift(height):
+        if not np.isfinite(height) or not -1e-5 <= height <= .35001:
+            raise ValueError("measured lift exceeds feedback tolerance (0.00001 m)")
+        return float(np.clip(height, 0, .350))
+
     def configuration(self, left=None, right=None, lift=0.0):
         if not np.isfinite(lift) or not 0.0 <= lift <= 0.350:
             raise ValueError("lift must be within [0, 0.350] metres")
@@ -139,9 +153,12 @@ class RobotModel:
 
     def check_motion(self, side, start, target, other, *, lift=0.0, max_joint_step=0.025):
         """Check sampled interpolation, not continuous collision certification."""
-        start = vector(start, 8, "start")
         target = vector(target, 8, "target")
-        other = vector(other, 8, "other")
+        try:
+            start = self.measured_arm(side, start)
+            other = self.measured_arm("right" if side == "left" else "left", other)
+        except ValueError as exc:
+            return False, str(exc)
         if max_joint_step <= 0:
             raise ValueError("max_joint_step must be positive")
         count = max(1, int(np.ceil(np.max(np.abs(target - start)) / max_joint_step)))

@@ -30,7 +30,7 @@
       <mass value="49.948" />
       <inertia ixx="1.551626" ixy="0" ixz="0" iyy="2.207479" iyz="0" izz="3.122839" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_base_link_0">
       <origin rpy="0 0 0" xyz="0 0 0.077" />
       <geometry>
         <box size="0.780 0.580 0.240" />
@@ -43,7 +43,7 @@
       <mass value="0.22" />
       <inertia ixx="7.7e-05" ixy="0" ixz="0" iyy="7.7e-05" iyz="0" izz="0.000132" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_fl_caster_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.022" />
       <geometry>
         <box size="0.060 0.060 0.040" />
@@ -63,7 +63,7 @@
       <mass value="0.08" />
       <inertia ixx="1.3e-05" ixy="0" ixz="0" iyy="1.6e-05" iyz="0" izz="1.3e-05" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_fl_wheel_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <sphere radius="0.026" />
@@ -83,7 +83,7 @@
       <mass value="0.22" />
       <inertia ixx="7.7e-05" ixy="0" ixz="0" iyy="7.7e-05" iyz="0" izz="0.000132" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_fr_caster_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.022" />
       <geometry>
         <box size="0.060 0.060 0.040" />
@@ -103,7 +103,7 @@
       <mass value="0.08" />
       <inertia ixx="1.3e-05" ixy="0" ixz="0" iyy="1.6e-05" iyz="0" izz="1.3e-05" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_fr_wheel_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <sphere radius="0.026" />
@@ -123,7 +123,7 @@
       <mass value="0.22" />
       <inertia ixx="7.7e-05" ixy="0" ixz="0" iyy="7.7e-05" iyz="0" izz="0.000132" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_br_caster_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.022" />
       <geometry>
         <box size="0.060 0.060 0.040" />
@@ -143,7 +143,7 @@
       <mass value="0.08" />
       <inertia ixx="1.3e-05" ixy="0" ixz="0" iyy="1.6e-05" iyz="0" izz="1.3e-05" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_br_wheel_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <sphere radius="0.026" />
@@ -163,7 +163,7 @@
       <mass value="0.22" />
       <inertia ixx="7.7e-05" ixy="0" ixz="0" iyy="7.7e-05" iyz="0" izz="0.000132" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_bl_caster_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.022" />
       <geometry>
         <box size="0.060 0.060 0.040" />
@@ -183,7 +183,7 @@
       <mass value="0.08" />
       <inertia ixx="1.3e-05" ixy="0" ixz="0" iyy="1.6e-05" iyz="0" izz="1.3e-05" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_bl_wheel_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <sphere radius="0.026" />
@@ -203,7 +203,7 @@
       <mass value="3.45" />
       <inertia ixx="0.019614" ixy="0" ixz="0" iyy="0.023" iyz="0" izz="0.019614" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_left_wheel_link_0">
       <origin rpy="1.5707963 0 0" xyz="0 0 0" />
       <geometry>
         <cylinder length="0.046" radius="0.100" />
@@ -221,7 +221,7 @@
       <mass value="3.45" />
       <inertia ixx="0.019614" ixy="0" ixz="0" iyy="0.023" iyz="0" izz="0.019614" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_right_wheel_link_0">
       <origin rpy="1.5707963 0 0" xyz="0 0 0" />
       <geometry>
         <cylinder length="0.046" radius="0.100" />
@@ -239,7 +239,7 @@
       <mass value="0.115" />
       <inertia ixx="4.6e-05" ixy="0" ixz="0" iyy="4.6e-05" iyz="0" izz="6e-05" />
     </inertial>
-    <collision>
+    <collision name="oa2_collision_lidar_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.00765" />
       <geometry>
         <cylinder length="0.0413" radius="0.0278" />
@@ -344,7 +344,7 @@
       <mass value="9.132" />
       <inertia ixx="0.20212" ixy="0" ixz="0" iyy="0.243916" iyz="0" izz="0.047207" />
     </inertial>
-    <collision name="placeholder_lift_column_fixed_stage">
+    <collision name="oa2_collision_lift_column_base_link_0">
       <origin rpy="0 0 0" xyz="0 0 0.2525" />
       <geometry>
         <box size="0.24 0.06 0.505" />
@@ -362,7 +362,7 @@
       <mass value="6.721" />
       <inertia ixx="0.269638" ixy="0" ixz="0" iyy="0.367163" iyz="0" izz="0.106089" />
     </inertial>
-    <collision name="placeholder_lift_column_moving_stage">
+    <collision name="oa2_collision_lift_carriage_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.235" />
       <geometry>
         <box size="0.2095 0.0533 0.47" />
@@ -377,7 +377,7 @@
     <limit effort="800.0" lower="0.0" upper="0.35" velocity="0.018" />
   </joint>
   <link name="adapter_plate_link">
-    <collision name="adapter_plate">
+    <collision name="oa2_collision_adapter_plate_link_0">
       <geometry>
         <box size="0.425 0.1 0.01" />
       </geometry>
@@ -389,7 +389,7 @@
     <origin rpy="0 0 0" xyz="0.027499999999999997 0 0.005" />
   </joint>
   <link name="arm_profile_link">
-    <collision>
+    <collision name="oa2_collision_arm_profile_link_0">
       <geometry>
         <box size="0.12 0.06 0.34" />
       </geometry>
@@ -412,7 +412,7 @@
       <mass value="0.113" />
       <inertia ixx="0.000103" ixy="0" ixz="0" iyy="3.3e-05" iyz="0" izz="0.0001" />
     </inertial>
-    <collision name="placeholder_head_camera_body">
+    <collision name="oa2_collision_head_camera_link_0">
       <origin rpy="0 0 0" xyz="-0.013 0 0" />
       <geometry>
         <box size="0.0265 0.1245 0.0305" />
@@ -436,7 +436,7 @@
       <mass value="0.59" />
       <inertia ixx="0.003798" ixy="0" ixz="0" iyy="0.002708" iyz="0" izz="0.001122" />
     </inertial>
-    <collision name="placeholder_getac_tablet">
+    <collision name="oa2_collision_getac_tablet_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <box size="0.0176 0.1498 0.234" />
@@ -454,7 +454,7 @@
       <mass value="0.11" />
       <inertia ixx="0.000231" ixy="0" ixz="0" iyy="7e-06" iyz="0" izz="0.000233" />
     </inertial>
-    <collision name="placeholder_head_light">
+    <collision name="oa2_collision_head_light_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <box size="0.02 0.158 0.017" />
@@ -467,25 +467,25 @@
     <origin rpy="0 0 0" xyz="0.06999999999999999 0 -0.12450000000000003" />
   </joint>
   <link name="second_estop_link">
-    <collision name="placeholder_second_estop_housing">
+    <collision name="oa2_collision_second_estop_link_0">
       <origin rpy="0 0 0" xyz="-0.023 0 0" />
       <geometry>
         <box size="0.05 0.05 0.064" />
       </geometry>
     </collision>
-    <collision name="placeholder_second_estop_contact_block">
+    <collision name="oa2_collision_second_estop_link_1">
       <origin rpy="0 0 0" xyz="-0.025 0 0" />
       <geometry>
         <box size="0.046 0.03 0.047" />
       </geometry>
     </collision>
-    <collision name="placeholder_second_estop_collar">
+    <collision name="oa2_collision_second_estop_link_2">
       <origin rpy="0 0 0" xyz="0.008999999999999998 0 0" />
       <geometry>
         <box size="0.022 0.022 0.022" />
       </geometry>
     </collision>
-    <collision name="placeholder_second_estop_head">
+    <collision name="oa2_collision_second_estop_link_3">
       <origin rpy="0 0 0" xyz="0.026999999999999996 0 0" />
       <geometry>
         <box size="0.014 0.04 0.04" />
@@ -498,19 +498,19 @@
     <origin rpy="0 -1.5707963267948966 0" xyz="-0.027499999999999997 0 0.053" />
   </joint>
   <link name="lift_stop_sensor_l1000_link">
-    <collision name="placeholder_lift_stop_sensor">
+    <collision name="oa2_collision_lift_stop_sensor_l1000_link_0">
       <origin rpy="1.5707963267948966 0 0" xyz="0 -0.024 0" />
       <geometry>
         <cylinder length="0.048" radius="0.006" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_face_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1000_link_1">
       <origin rpy="0 0 0" xyz="0.026000000000000002 -0.044 0" />
       <geometry>
         <box size="0.004 0.04 0.025" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_sensor_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1000_link_2">
       <origin rpy="0 0 0" xyz="0.008 -0.026000000000000002 0" />
       <geometry>
         <box size="0.04 0.004 0.025" />
@@ -523,19 +523,19 @@
     <origin rpy="0 0 0" xyz="-0.148 0.024 0.12" />
   </joint>
   <link name="lift_stop_sensor_l1175_link">
-    <collision name="placeholder_lift_stop_sensor">
+    <collision name="oa2_collision_lift_stop_sensor_l1175_link_0">
       <origin rpy="1.5707963267948966 0 0" xyz="0 -0.024 0" />
       <geometry>
         <cylinder length="0.048" radius="0.006" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_face_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1175_link_1">
       <origin rpy="0 0 0" xyz="0.026000000000000002 -0.044 0" />
       <geometry>
         <box size="0.004 0.04 0.025" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_sensor_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1175_link_2">
       <origin rpy="0 0 0" xyz="0.008 -0.026000000000000002 0" />
       <geometry>
         <box size="0.04 0.004 0.025" />
@@ -548,19 +548,19 @@
     <origin rpy="0 0 0" xyz="-0.148 0.024 0.295" />
   </joint>
   <link name="lift_stop_sensor_l1350_link">
-    <collision name="placeholder_lift_stop_sensor">
+    <collision name="oa2_collision_lift_stop_sensor_l1350_link_0">
       <origin rpy="1.5707963267948966 0 0" xyz="0 -0.024 0" />
       <geometry>
         <cylinder length="0.048" radius="0.006" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_face_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1350_link_1">
       <origin rpy="0 0 0" xyz="0.026000000000000002 -0.044 0" />
       <geometry>
         <box size="0.004 0.04 0.025" />
       </geometry>
     </collision>
-    <collision name="placeholder_lift_sensor_bracket_sensor_leg">
+    <collision name="oa2_collision_lift_stop_sensor_l1350_link_2">
       <origin rpy="0 0 0" xyz="0.008 -0.026000000000000002 0" />
       <geometry>
         <box size="0.04 0.004 0.025" />
@@ -573,13 +573,13 @@
     <origin rpy="0 0 0" xyz="-0.148 0.024 0.47" />
   </joint>
   <link name="head_camera_bracket_link">
-    <collision name="placeholder_head_camera_bracket_foot">
+    <collision name="oa2_collision_head_camera_bracket_link_0">
       <origin rpy="0 0 0" xyz="0 0 0.003" />
       <geometry>
         <box size="0.03 0.03 0.006" />
       </geometry>
     </collision>
-    <collision name="placeholder_head_camera_bracket_post">
+    <collision name="oa2_collision_head_camera_bracket_link_1">
       <origin rpy="0 0 0" xyz="0 0 0.01949999999999999" />
       <geometry>
         <box size="0.012 0.03 0.03899999999999998" />
@@ -592,7 +592,7 @@
     <origin rpy="0 0 0" xyz="-0.03 0 -0.03899999999999998" />
   </joint>
   <link name="lift_flag_rod_link">
-    <collision name="placeholder_lift_flag_rod">
+    <collision name="oa2_collision_lift_flag_rod_link_0">
       <origin rpy="0 0 0" xyz="0 0 -0.215" />
       <geometry>
         <box size="0.02 0.02 0.43" />
@@ -605,7 +605,7 @@
     <origin rpy="0 0 0" xyz="-0.2005 0.038000000000000006 -0.005" />
   </joint>
   <link name="lift_flag_link">
-    <collision name="placeholder_lift_flag">
+    <collision name="oa2_collision_lift_flag_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <box size="0.045 0.002 0.02" />
@@ -618,7 +618,7 @@
     <origin rpy="0 0 0" xyz="0.012499999999999983 -0.011000000000000003 -0.41" />
   </joint>
   <link name="openarm_left_base_link">
-    <collision name="openarm_left_base_link_collision">
+    <collision name="oa2_collision_openarm_left_base_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/795f96ece4db1f89_base_link.stl" scale="1 -1 1" />
@@ -636,7 +636,7 @@
     <child link="openarm_left_base_link" />
   </joint>
   <link name="openarm_left_link1">
-    <collision name="openarm_left_link1_collision">
+    <collision name="oa2_collision_openarm_left_link1_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/5fcc7bd6900fd115_link1.stl" scale="1 -1 1" />
@@ -656,7 +656,7 @@
     <limit effort="40" lower="-3.4907" upper="1.3963" velocity="16.755" />
   </joint>
   <link name="openarm_left_link2">
-    <collision name="openarm_left_link2_collision">
+    <collision name="oa2_collision_openarm_left_link2_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/381f0c51a4d2bacb_link2.stl" scale="1 -1 1" />
@@ -676,7 +676,7 @@
     <limit effort="40" lower="-3.3161" upper="0.17453" velocity="16.755" />
   </joint>
   <link name="openarm_left_link3">
-    <collision name="openarm_left_link3_collision">
+    <collision name="oa2_collision_openarm_left_link3_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/72ce0a23e5e65803_link3.stl" scale="1 1 1" />
@@ -696,7 +696,7 @@
     <limit effort="27" lower="-1.5708" upper="1.5708" velocity="5.4454" />
   </joint>
   <link name="openarm_left_link4">
-    <collision name="openarm_left_link4_collision">
+    <collision name="oa2_collision_openarm_left_link4_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/3eb42e669449020c_link4.stl" scale="1 1 1" />
@@ -716,7 +716,7 @@
     <limit effort="27" lower="0" upper="2.4435" velocity="5.4454" />
   </joint>
   <link name="openarm_left_link5">
-    <collision name="openarm_left_link5_collision">
+    <collision name="oa2_collision_openarm_left_link5_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/d05a44d9ad9ca0e4_link5.stl" scale="1 -1 1" />
@@ -736,7 +736,7 @@
     <limit effort="7" lower="-1.5708" upper="1.5708" velocity="20.944" />
   </joint>
   <link name="openarm_left_link6">
-    <collision name="openarm_left_link6_collision">
+    <collision name="oa2_collision_openarm_left_link6_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/2f474d557a6f4429_link6.stl" scale="1 -1 1" />
@@ -763,7 +763,7 @@
     <limit effort="7" lower="-1.5708" upper="1.5708" velocity="20.944" />
   </joint>
   <link name="openarm_left_ee_base_link">
-    <collision name="openarm_left_ee_base_link_collision">
+    <collision name="oa2_collision_openarm_left_ee_base_link_0">
       <origin rpy="0.0 -0.0 0.0" xyz="0.0205 -0.0 0.0" />
       <geometry>
         <mesh filename="meshes/b7e0bfdc8377cf12_ee_base_link.stl" scale="1 -1 1" />
@@ -776,7 +776,7 @@
     </inertial>
   </link>
   <link name="openarm_left_ee_link1">
-    <collision name="openarm_left_ee_link1_collision">
+    <collision name="oa2_collision_openarm_left_ee_link1_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/a7335f8af275254b_finger_inner.stl" scale="1 -1 1" />
@@ -789,7 +789,7 @@
     </inertial>
   </link>
   <link name="openarm_left_ee_link2">
-    <collision name="openarm_left_ee_link2_collision">
+    <collision name="oa2_collision_openarm_left_ee_link2_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/ceeebfb0da906cfc_finger_outer.stl" scale="1 -1 1" />
@@ -823,7 +823,7 @@
     <child link="openarm_left_grasp_frame" />
   </joint>
   <link name="openarm_right_base_link">
-    <collision name="openarm_right_base_link_collision">
+    <collision name="oa2_collision_openarm_right_base_link_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/795f96ece4db1f89_base_link.stl" scale="1 1 1" />
@@ -841,7 +841,7 @@
     <child link="openarm_right_base_link" />
   </joint>
   <link name="openarm_right_link1">
-    <collision name="openarm_right_link1_collision">
+    <collision name="oa2_collision_openarm_right_link1_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/5fcc7bd6900fd115_link1.stl" scale="1 1 1" />
@@ -861,7 +861,7 @@
     <limit effort="40" lower="-1.3963" upper="3.4907" velocity="16.755" />
   </joint>
   <link name="openarm_right_link2">
-    <collision name="openarm_right_link2_collision">
+    <collision name="oa2_collision_openarm_right_link2_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/381f0c51a4d2bacb_link2.stl" scale="1 1 1" />
@@ -881,7 +881,7 @@
     <limit effort="40" lower="-0.17453" upper="3.3161" velocity="16.755" />
   </joint>
   <link name="openarm_right_link3">
-    <collision name="openarm_right_link3_collision">
+    <collision name="oa2_collision_openarm_right_link3_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/72ce0a23e5e65803_link3.stl" scale="1 1 1" />
@@ -901,7 +901,7 @@
     <limit effort="27" lower="-1.5708" upper="1.5708" velocity="5.4454" />
   </joint>
   <link name="openarm_right_link4">
-    <collision name="openarm_right_link4_collision">
+    <collision name="oa2_collision_openarm_right_link4_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/3eb42e669449020c_link4.stl" scale="1 1 1" />
@@ -921,7 +921,7 @@
     <limit effort="27" lower="0" upper="2.4435" velocity="5.4454" />
   </joint>
   <link name="openarm_right_link5">
-    <collision name="openarm_right_link5_collision">
+    <collision name="oa2_collision_openarm_right_link5_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/d05a44d9ad9ca0e4_link5.stl" scale="1 1 1" />
@@ -941,7 +941,7 @@
     <limit effort="7" lower="-1.5708" upper="1.5708" velocity="20.944" />
   </joint>
   <link name="openarm_right_link6">
-    <collision name="openarm_right_link6_collision">
+    <collision name="oa2_collision_openarm_right_link6_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/2f474d557a6f4429_link6.stl" scale="1 1 1" />
@@ -968,7 +968,7 @@
     <limit effort="7" lower="-1.5708" upper="1.5708" velocity="20.944" />
   </joint>
   <link name="openarm_right_ee_base_link">
-    <collision name="openarm_right_ee_base_link_collision">
+    <collision name="oa2_collision_openarm_right_ee_base_link_0">
       <origin rpy="0.0 -0.0 0.0" xyz="0.0205 0.0 0.0" />
       <geometry>
         <mesh filename="meshes/b7e0bfdc8377cf12_ee_base_link.stl" scale="1 1 1" />
@@ -981,7 +981,7 @@
     </inertial>
   </link>
   <link name="openarm_right_ee_link1">
-    <collision name="openarm_right_ee_link1_collision">
+    <collision name="oa2_collision_openarm_right_ee_link1_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/a7335f8af275254b_finger_inner.stl" scale="1 1 1" />
@@ -994,7 +994,7 @@
     </inertial>
   </link>
   <link name="openarm_right_ee_link2">
-    <collision name="openarm_right_ee_link2_collision">
+    <collision name="oa2_collision_openarm_right_ee_link2_0">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
         <mesh filename="meshes/ceeebfb0da906cfc_finger_outer.stl" scale="1 1 1" />

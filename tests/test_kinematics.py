@@ -58,3 +58,15 @@ def test_limits_mimics_and_bad_input(model):
         model.configuration(lift=.351)
     with pytest.raises(ValueError):
         model.fk("left", [float("nan")]*7)
+
+
+def test_feedback_tolerance_does_not_relax_commands(model):
+    assert model.measured_lift(-6.3e-7) == 0
+    with pytest.raises(ValueError): model.measured_lift(-.001)
+    with pytest.raises(ValueError): model.configuration(lift=-6.3e-7)
+    q = np.array([0,0,0,1.57,0,0,0,-1e-6])
+    target = q.copy(); target[-1] = .4
+    assert model.check_motion("left", q, target, np.zeros(8))[0]
+    assert not model.check_motion("left", target, q, np.zeros(8))[0]
+    q[-1] = -.002
+    with pytest.raises(ValueError): model.measured_arm("left", q)

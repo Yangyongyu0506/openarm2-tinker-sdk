@@ -131,6 +131,7 @@ class RealBackend:
             config = openarm_driver.Config(str(config))
             driver_factory = openarm_driver.SingleArmDriver
         self.drivers = {}
+        self._stop_pending = set()
         try:
             for side in ("left", "right"):
                 self.drivers[side] = driver_factory(side + "_arm", config)
@@ -157,17 +158,25 @@ class RealBackend:
         return self.dispatch[side](positions) if hasattr(self, "dispatch") else self.drivers[side].send_position(positions)
 
     def start(self, side):
-        return self.drivers[side].start()
+        # Upstream enables motors before its startup trajectory succeeds.
+        # Its `started=False` therefore does not prove that motors are disabled.
+        self._stop_pending.add(side)
+        result = self.drivers[side].start()
+        if result is False:
+            self.stop(side)
+        return result
 
     def stop(self, side):
-        return self.drivers[side].stop()
+        result = self.drivers[side].stop()
+        self._stop_pending.discard(side)
+        return result
 
     def close(self):
         errors = []
-        for driver in self.drivers.values():
-            if driver.started:
+        for side, driver in self.drivers.items():
+            if driver.started or side in self._stop_pending:
                 try:
-                    driver.stop()
+                    self.stop(side)
                 except Exception as exc:
                     errors.append(exc)
         if errors:

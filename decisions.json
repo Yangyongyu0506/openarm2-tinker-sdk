@@ -1,5 +1,5 @@
 {
-  "status": "Implementation in progress; acceptance not yet passed",
+  "status": "Simulation acceptance passed on Dell, 2026-12-01; real hardware remains untested",
   "confirmed": {
     "scope": "Fixed base; full OpenAMR model; arms, lift, grippers and physical cube pick-and-place",
     "runtime": "Native Isaac Sim 6.0.1.0; no Isaac Lab runtime dependency",
@@ -17,9 +17,20 @@
     "coordinates": "FK/IK default to each arm mounting base; optional base_link reference with explicit lift height; IK solves 7 arm joints, lift fixed",
     "rendering": "Primary: Dell desktop GUI; also provide WebRTC remote viewing and captured rendering evidence",
     "hardware": "No real hardware currently available; implement real adapter and offline tests; physical hardware acceptance remains unverified",
-    "start_stop": "Configurable driver-style startup/park trajectories; simulator holds position after park; real backend delegates enable/disable to upstream"
+    "start_stop": "Configurable driver-style startup/park trajectories; simulator holds position after park; real backend delegates enable/disable to upstream",
+    "webrtc_network": "Prefer reachable public direct connection; FRP fallback via existing Khadas/Dell hosts",
+    "frp_isolation": "Independent WebRTC frps/frpc instances, control port 7001; TCP 49100 and UDP 47998; existing tunnels unchanged"
   },
-  "pending": [
-    "Acceptance numerical tolerances if user requires specific values"
-  ]
+  "pending": [],
+  "validation": {
+    "sdk_tests_passed": 18,
+    "sim_service_tests_passed": 4,
+    "desktop_rendering": true,
+    "physical_pick_hold_carry_place": true,
+    "lift_full_stroke": true,
+    "webrtc_via_independent_frp": true,
+    "real_hardware_tested": false,
+    "evidence": "https://github.com/Yangyongyu0506/openamr-isaac-sim/blob/main/docs/acceptance.md",
+    "model_id": "4f37e51af1b07a3021649b2ebc45ed0d04f22e8ee71ffb85ba9ec5cd290f3063"
+  }
 }
