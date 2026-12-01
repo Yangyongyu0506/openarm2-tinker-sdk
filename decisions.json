@@ -1,0 +1,25 @@
+{
+  "status": "Implementation in progress; acceptance not yet passed",
+  "confirmed": {
+    "scope": "Fixed base; full OpenAMR model; arms, lift, grippers and physical cube pick-and-place",
+    "runtime": "Native Isaac Sim 6.0.1.0; no Isaac Lab runtime dependency",
+    "python": "uv; simulation Python 3.12",
+    "transport": "Separate simulation process; ZeroMQ request/reply commands and published state",
+    "repositories": "Sibling Git repositories openarm2-tinker-sdk and openamr-isaac-sim",
+    "kinematics": "Pinocchio FK/Jacobian with numerical IK shared between real and Isaac backends",
+    "real_backend": "Reuse openarm_driver with pinned version and real hardware configuration",
+    "control_scope": "Position control, joint state, smooth moves and gripper; no separate velocity/torque/MIT command modes",
+    "lift": "PhysX prismatic mechanical equivalent; gravity/load; 0..0.350 m, <=0.018 m/s, <=800 N; no firmware emulation",
+    "source_assets": "Pinned upstream Git submodules in simulation repository; ROS-free generated URDF/USD and shared SDK kinematic model",
+    "planning": "Joint-limit-aware IK, self-collision checking and interpolated-trajectory checking; reject failure, no automatic obstacle-avoidance planner",
+    "public_api": "Openarm2 is bimanual; left/right start/stop/fetch_position/send_position/smooth_move/fk/ik; 8 positions in rad (7 arm + gripper), 7 arm coordinates for FK/IK; 4x4 pose matrices; simulator lift via robot.lift",
+    "origin": "https://github.com/Yangyongyu0506/openarm2-tinker-sdk.git",
+    "coordinates": "FK/IK default to each arm mounting base; optional base_link reference with explicit lift height; IK solves 7 arm joints, lift fixed",
+    "rendering": "Primary: Dell desktop GUI; also provide WebRTC remote viewing and captured rendering evidence",
+    "hardware": "No real hardware currently available; implement real adapter and offline tests; physical hardware acceptance remains unverified",
+    "start_stop": "Configurable driver-style startup/park trajectories; simulator holds position after park; real backend delegates enable/disable to upstream"
+  },
+  "pending": [
+    "Acceptance numerical tolerances if user requires specific values"
+  ]
+}

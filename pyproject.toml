@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openarm2-tinker-sdk"
+version = "0.1.0"
+description = "Shared OpenArm 2 SDK for Isaac Sim and real hardware"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyzmq", "pin", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+real = ["openarm-driver==0.5.1", "openarm-can==1.4.1"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools.package-data]
+openarm2_tinker_sdk = ["assets/**/*"]

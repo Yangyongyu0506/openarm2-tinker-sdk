@@ -1,0 +1,89 @@
+{
+  "model_id": "758c15dcfd8b5bb071ed5225ad3a90319417819911b8ff5e2a94acb93d632305",
+  "source_commits": {
+    "openamr-upperbody-sw": "e7537f5b88b60f9971a635537f15682d931df418",
+    "openamr-platform-sw": "8e7a45428d06b015cdf488ca8e182c450039afbc",
+    "openarm_description": "14ff67b638ff1c738a1b9a6be8aaa5ce5ed2c831"
+  },
+  "base_frame": "base_link",
+  "root_frame": "base_footprint",
+  "lift_joint": "lift_joint",
+  "lift_limits": [
+    0.0,
+    0.35
+  ],
+  "arms": {
+    "left": {
+      "joints": [
+        "openarm_left_joint1",
+        "openarm_left_joint2",
+        "openarm_left_joint3",
+        "openarm_left_joint4",
+        "openarm_left_joint5",
+        "openarm_left_joint6",
+        "openarm_left_joint7"
+      ],
+      "gripper_joint": "openarm_left_finger_joint1",
+      "mimic_joint": "openarm_left_finger_joint2",
+      "base_frame": "openarm_left_base_link",
+      "tcp_frame": "openarm_left_grasp_frame"
+    },
+    "right": {
+      "joints": [
+        "openarm_right_joint1",
+        "openarm_right_joint2",
+        "openarm_right_joint3",
+        "openarm_right_joint4",
+        "openarm_right_joint5",
+        "openarm_right_joint6",
+        "openarm_right_joint7"
+      ],
+      "gripper_joint": "openarm_right_finger_joint1",
+      "mimic_joint": "openarm_right_finger_joint2",
+      "base_frame": "openarm_right_base_link",
+      "tcp_frame": "openarm_right_grasp_frame"
+    }
+  },
+  "collision_meshes": {
+    "meshes/795f96ece4db1f89_base_link.stl": {
+      "sha256": "795f96ece4db1f896ba2962314c6bda5a876eac2c3cb578b018b21985b57c158",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/base_link.stl"
+    },
+    "meshes/5fcc7bd6900fd115_link1.stl": {
+      "sha256": "5fcc7bd6900fd115004f6d4553fae0602aa4b29d132b354728cca9510f701803",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link1.stl"
+    },
+    "meshes/381f0c51a4d2bacb_link2.stl": {
+      "sha256": "381f0c51a4d2bacb40a9782ecd9901877d5b32b9083329d39b741fc63a73a483",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link2.stl"
+    },
+    "meshes/72ce0a23e5e65803_link3.stl": {
+      "sha256": "72ce0a23e5e65803c9a5d08d8bd915f5ccb4c5a285119183d461f73ab2f535b7",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link3.stl"
+    },
+    "meshes/3eb42e669449020c_link4.stl": {
+      "sha256": "3eb42e669449020c05d5b17152fd22ea8d5737c831619d0f026cfeb2cf28e735",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link4.stl"
+    },
+    "meshes/d05a44d9ad9ca0e4_link5.stl": {
+      "sha256": "d05a44d9ad9ca0e41fd04bf89363dd6d2a301bd90409553fa92e4be337759959",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link5.stl"
+    },
+    "meshes/2f474d557a6f4429_link6.stl": {
+      "sha256": "2f474d557a6f442922f1e4ffa4e78365c011c01f33207108da13b79e53e18f39",
+      "source": "openarm_description/assets/robot/openarm_v2.0/meshes/arm/collision/link6.stl"
+    },
+    "meshes/b7e0bfdc8377cf12_ee_base_link.stl": {
+      "sha256": "b7e0bfdc8377cf12e793752f7b65ec97dcc3f6b65a5db6b70d1c605a65e12b23",
+      "source": "openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link.stl"
+    },
+    "meshes/a7335f8af275254b_finger_inner.stl": {
+      "sha256": "a7335f8af275254b3f02822b4bcc5c9dcda58fe9a938825372194e3840369fd6",
+      "source": "openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner.stl"
+    },
+    "meshes/ceeebfb0da906cfc_finger_outer.stl": {
+      "sha256": "ceeebfb0da906cfc2ac9532e109c29b3040d92b1763b1411495420f617b2a2ee",
+      "source": "openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer.stl"
+    }
+  }
+}
